@@ -1,0 +1,1007 @@
+{
+  "info": {
+    "_postman_id": "51c1b165-b4ba-4ccb-9e64-8c9dba0faeb7",
+    "name": "DesplugAI",
+    "description": "Collection criada para teste dos endpoints referentes à API criada para o projeto DesplugAI, desenvolvido pela turma do 7° Período do curso de Licenciatura em Computação do IFPE Campus Afogados da Ingazeira.\n\nEsta Collection não contém todas, mas sim as principais chamadas à API hospedada dem [http://desplug-backend.onrender.com](http://desplug-backend.onrender.com)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40491963"
+  },
+  "item": [
+    {
+      "name": "Usuário",
+      "item": [
+        {
+          "name": "Salvar Usuário",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"Anderson Campos da Silva\",\r\n  \"email\": \"anderson123@email.com\",\r\n  \"senha\": \"Senha123\",\r\n  \"perfisUsuario\": [\r\n    {\r\n      \"perfil\": \"ROLE_PROFESSOR_PENDING\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Usuário",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Anderson Campos da Silva\",\r\n    \"email\": \"anderson@email.com\",\r\n    \"senha\": \"teste123\",\r\n    \"perfilGlobal\": \"ROLE_ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Usuários",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMSIsImV4cCI6MTc5MjYyOTQ4MiwiaWF0IjoxNzkyNjA3ODgyLCJwZXJmaWwiOiJST0xFX0FETUlOIn0.XRypZOirjwFrIjWPkXLqnYBNvzBCVwNmautWTLdo9iU",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Anderson Campos\",\r\n    \"email\": \"anderson@email.com\",\r\n    \"senha\": \"teste123\",\r\n    \"perfilGlobal\": \"ROLE_ADMIN\"\r\n}"
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Usuário",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Usuário",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Anderson Campos da Silva\",\r\n    \"email\": \"anderson@email.com\",\r\n    \"senha\": \"teste123\",\r\n    \"perfilGlobal\": \"ROLE_ADMIN\"\r\n}"
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar Status de Homologação",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 9a85387c3814b66b2700dbc6f0258451e12cc4d89cb81cbcf31bea91a6012b19",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Anderson Campos\",\r\n    \"email\": \"anderson@email.com\",\r\n    \"senha\": \"teste123\",\r\n    \"perfilGlobal\": \"ROLE_ADMIN\"\r\n}"
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario/6/APROVADO",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario",
+                "6",
+                "APROVADO"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Perfil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIzIiwiZXhwIjoxNzk1NDUzNTg4LCJpYXQiOjE3OTU0MzE5ODgsInBlcmZpbCI6IlJPTEVfUFJPRkVTU09SIn0.TqXHvVwXluSbnFFA34LDZGxjmub7uh7AmDgecrCRjDM",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/usuario/perfil",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "usuario",
+                "perfil"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Professor Afiliação",
+      "item": [
+        {
+          "name": "Salvar Professor Afiliação",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idProfessor\": 1,\r\n    \"idSecretaria\": 2,\r\n    \"dataVinculacao\": \"2026-05-30\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/professor-afiliacao",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "professor-afiliacao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Professor Afiliação",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idProfessor\": 2,\r\n    \"idSecretaria\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/professor-afiliacao/2",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "professor-afiliacao",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Professores Afiliações",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/professor-afiliacao",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "professor-afiliacao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Professor Afiliação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/professor-afiliacao/2",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "professor-afiliacao",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Professor Afiliação",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/professor-afiliacao/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "professor-afiliacao",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Plano Aula",
+      "item": [
+        {
+          "name": "Salvar Plano de Aula",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMyIsImV4cCI6MTc5NjE4Nzg1NiwiaWF0IjoxNzk2MTY2MjU2LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.3zuZUie1uFhuDRJ1o4AVLgdxyWjRCD6MhM-tek8RK-o",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "dto",
+                  "value": "{\n    \"id\": null,\n    \"titulo\": \"Introdução ao Desenvolvimento Web com HTML e CSS\",\n    \"resumo\": \"Plano de aula introdutório adaptado para o 3º ano do ensino médio, focando nos fundamentos do desenvolvimento de páginas web utilizando HTML e CSS, considerando alunos com pouca experiência tecnológica e lógica de programação.\",\n    \"tipoAtividade\": \"ATIVIDADE_DIGITAL\",\n    \"etapaEnsino\": \"ENSINO_MEDIO\",\n    \"anosIndicados\": \"3º ano do Ensino Médio\",\n    \"duracao\": \"4 aulas de 50 minutos\",\n    \"componentesCurriculares\": \"Informática, Tecnologia e Programação\",\n    \"materiaisNecessarios\": \"Quadro branco, pilotos coloridos, computadores com acesso à internet, navegador web, editor de código e projetor\",\n    \"metodologia\": \"Iniciarei a aula utilizando o quadro branco e pilotos coloridos para explicar de forma lúdica e visual a evolução da Web, o papel do HTML como estrutura e do CSS como estilo, garantindo o engajamento de uma turma um pouco dispersa e iniciante. Apresentarei conceitos básicos de HTML, como tags, títulos e parágrafos, realizando demonstrações práticas no projetor. Em seguida, introduzirei os conceitos fundamentais de CSS, como cores e fontes. Dividirei a prática em etapas menores ao longo das quatro aulas para acompanhar de perto os alunos que possuem pouca experiência tecnológica, orientando cada um na criação passo a passo de sua primeira página web simples.\",\n    \"imagemCapa\": null,\n    \"statusPublicacao\": \"PENDENTE_MODERACAO\",\n    \"isGeradoIA\": false,\n    \"isDerivado\": false,\n    \"visualizacoes\": 0,\n    \"dataCriacao\": \"2026-11-22T16:10:22.270-03:00\",\n    \"dataAtualizacao\": null,\n    \"autor\": {\n        \"id\": 13,\n        \"nome\": \"Gesislaine\",\n        \"email\": \"gesislaine@email.com\",\n        \"perfisUsuario\": null,\n        \"statusHomologacao\": \"PENDENTE\",\n        \"dataRegistro\": \"2026-11-17T20:09:01.543-03:00\",\n        \"dataHomologacao\": null,\n        \"usuarioHomologacao\": null\n    },\n    \"criteriosAvaliacao\": \"Avaliara o engajamento durante as explicações no quadro, a participação nas atividades práticas passo a passo e a capacidade de construir uma página HTML simples aplicando os conceitos básicos trabalhados, respeitando o ritmo inicial dos alunos.\",\n    \"habilidadesPlano\": [\n        {\n            \"id\": 1,\n            \"habilidade\": {\n                \"codigo\": \"EF69CO02\",\n                \"componenteCurricular\": \"Computação\",\n                \"descricao\": \"Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação.\",\n                \"eixoComputacao\": \"PENSAMENTO_COMPUTACIONAL\",\n                \"etapaEnsino\": \"FUNDAMENTAL_FINAIS\",\n                \"faixaEtaria\": \"6º ao 9º ano\",\n                \"id\": 94,\n                \"objetoConhecimento\": \"Linguagem de Programação\"\n            }\n        }\n    ],\n    \"totalFavoritos\": 0\n}",
+                  "type": "text",
+                  "uuid": "a772227c-2949-44bb-8622-a4a13df9d889",
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "imagemCapa",
+                  "type": "file",
+                  "uuid": "4ffdd1ef-03a2-4697-b14d-d40380fdec4c",
+                  "src": "/C:/Users/ander/Downloads/images_1.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Plano de Aula",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"titulo\": \"Introdução ao Desenvolvimento Web com HTML, CSS e JavaScript\",\r\n  \"resumo\": \"Plano de aula introdutório sobre os fundamentos do desenvolvimento de páginas web utilizando HTML e CSS.\",\r\n  \"tipoAtividade\": \"ATIVIDADE_DIGITAL\",\r\n  \"etapaEnsino\": \"ENSINO_MEDIO\",\r\n  \"anosIndicados\": \"2º ano do Ensino Médio\",\r\n  \"duracao\": \"3 aulas de 50 minutos\",\r\n  \"componentesCurriculares\": \"Informática, Tecnologia e Programação\",\r\n  \"materiaisNecessarios\": \"Computadores com acesso à internet, navegador web, editor de código e projetor.\",\r\n  \"metodologia\": \"A aula será iniciada com uma breve apresentação sobre a evolução da Web e a diferença entre páginas estáticas e aplicações web. Em seguida, serão apresentados os conceitos básicos de HTML, como elementos, tags, títulos, parágrafos, links e imagens. Na segunda etapa, serão introduzidos conceitos fundamentais de CSS, incluindo cores, fontes, espaçamento e organização dos elementos. Os alunos deverão criar uma página web simples aplicando os conceitos apresentados.\",\r\n  \"criteriosAvaliacao\": \"A avaliação será realizada considerando a participação dos alunos, a compreensão dos conceitos apresentados e a capacidade de desenvolver uma página HTML utilizando corretamente os elementos e estilos trabalhados durante a aula.\",\r\n  \"imagemCapa\": \"https://images.unsplash.com/photo-1498050108023-c5249f4df085\",\r\n  \"idAutor\": \"1\",\r\n  \"isGeradoIA\": false,\r\n  \"isDerivado\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Planos de Aula",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMSIsImV4cCI6MTc5MjYyOTQ4MiwiaWF0IjoxNzkyNjA3ODgyLCJwZXJmaWwiOiJST0xFX0FETUlOIn0.XRypZOirjwFrIjWPkXLqnYBNvzBCVwNmautWTLdo9iU",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Plano de Aula",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/30001",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "30001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Plano de Aula",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adaptar Plano",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMyIsImV4cCI6MTc5NTM5MzgwNSwiaWF0IjoxNzk1MzcyMjA1LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.A6hFpEJUpKR7uX1DgFmuxE5Bj_CFtzNPTh6T-t8Dgmw",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"materiaisDisponiveis\": \"Quadro branco. pilotos coloridos, computadores com acesso a internet\",\r\n    \"perfilTurma\": \"A turma é do 3° ano do ensino médio e um pouco dispersa, foi observado em aulas anteriores que eles possuem pouca experiência no manuseio de ferramentas tecnológicas e nunca tiveram contato com alguma disciplina voltada para a lógica de progamação\",\r\n    \"habilidadeFoco\": \"EF02CO01\",\r\n    \"observacoesInstrucoes\": \"Disponho de 4 aulas de 50 minutos para trabalhar esse tema\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/1/adaptar",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "1",
+                "adaptar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Planos por Autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/usuario/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Planos de Aula Filtrados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/pesquisar?orderBy=MAIS_FAVORITOS",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "pesquisar"
+              ],
+              "query": [
+                {
+                  "key": "tipoAtividade",
+                  "value": "ATIVIDADE_DIGITAL",
+                  "disabled": true
+                },
+                {
+                  "key": "isGeradoIA",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "idAutor",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "MAIS_FAVORITOS"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Gerar Download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/plano-aula/1/download",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "plano-aula",
+                "1",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Habilidade do Plano",
+      "item": [
+        {
+          "name": "Salvar Habilidade do Plano",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idPlano\": 1,\r\n    \"idHabilidade\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.comhabilidade-plano",
+              "host": [
+                "https://desplug-backend.onrender.comhabilidade-plano"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Habilidade do Plano",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idPlano\": 2,\r\n    \"idHabilidade\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-plano/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-plano",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Habilidades dos Planos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-plano",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-plano"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Habilidade do Plano",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-plano/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-plano",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Habilidade do Plano",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-plano/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-plano",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Habilidade BNCC",
+      "item": [
+        {
+          "name": "Salvar Habilidade BNCC",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"codigo\": \"EF01CO01\",\r\n  \"descricao\": \"Reconhecer e utilizar conceitos básicos de computação para resolver problemas do cotidiano.\",\r\n  \"eixoComputacao\": \"PENSAMENTO_COMPUTACIONAL\",\r\n  \"etapaEnsino\": \"FUNDAMENTAL_FINAIS\",\r\n  \"faixaEtaria\": \"6 a 7 anos\",\r\n  \"componenteCurricular\": \"Computação\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-bncc",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-bncc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Habilidade BNCC",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"codigo\": \"EF01CO01\",\r\n  \"descricao\": \"Reconhecer e utilizar conceitos básicos de computação para resolver problemas do cotidiano.\",\r\n  \"eixoComputacao\": \"PENSAMENTO_COMPUTACIONAL\",\r\n  \"etapaEnsino\": \"FUNDAMENTAL_FINAIS\",\r\n  \"faixaEtaria\": \"6 a 7 anos\",\r\n  \"componenteCurricular\": \"Computação\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-bncc/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-bncc",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Habilidades BNCC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-bncc",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-bncc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Habilidade BNCC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-bncc/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-bncc",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Habilidade BNCC",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"codigo\": \"EF01CO01\",\r\n  \"descricao\": \"Reconhecer e utilizar conceitos básicos de computação para resolver problemas do cotidiano.\",\r\n  \"eixoComputacao\": \"PENSAMENTO_COMPUTACIONAL\",\r\n  \"etapaEnsino\": \"FUNDAMENTAL_FINAIS\",\r\n  \"faixaEtaria\": \"6 a 7 anos\",\r\n  \"componenteCurricular\": \"Computação\"\r\n}"
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/habilidade-bncc/1",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "habilidade-bncc",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },          
+    {
+      "name": "Secretaria de Educação",
+      "item": [
+        {
+          "name": "Salvar Secretaria",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Secretaria de Educação de Afogados da Ingazeira\",\r\n    \"tipo\": \"MUNICIPAL\",\r\n    \"uf\": \"PE\",\r\n    \"municipio\": \"Afogados da Ingazeira\",\r\n    \"dominioOficial\": \"afogados.edu.br\",\r\n    \"ativo\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/secretaria-educacao",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "secretaria-educacao"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 81e27132f0017bca33d8a401718c90c05e448a0905e4913130f352ccc7de4bba",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"gesislaine@email.com\",\r\n    \"senha\": \"ge123\",\r\n    \"perfil\": \"ROLE_PROFESSOR\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/auth",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feedback Prático",
+      "item": [
+        {
+          "name": "Listar Feedbacks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMyIsImV4cCI6MTc5NjE3MjQwOSwiaWF0IjoxNzk2MTUwODA5LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.NzdL7OtLWt2nDV6qYoxtc-UbLNb2_CSZ1C084mtNyWY",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.comfeedback-pratico",
+              "host": [
+                "https://desplug-backend.onrender.comfeedback-pratico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Salvar Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMyIsImV4cCI6MTc5NjE3MjQwOSwiaWF0IjoxNzk2MTUwODA5LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.NzdL7OtLWt2nDV6qYoxtc-UbLNb2_CSZ1C084mtNyWY",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"relatoExperiencia\": \r\n    \"A atividade foi aplicada com sucesso em uma turma do ensino fundamental. Os alunos participaram ativamente e demonstraram interesse na proposta.\",\r\n    \"avaliacaoGeral\": 5,\r\n    \"dataAplicacao\": \"2026-10-30T10:00:00\",\r\n    \"plano\": {\r\n        \"id\": 4\r\n    },\r\n    \"usuario\": {\r\n        \"id\": 13\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/feedback-pratico",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "feedback-pratico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Feedback",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMyIsImV4cCI6MTc5NjE3MjQwOSwiaWF0IjoxNzk2MTUwODA5LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.NzdL7OtLWt2nDV6qYoxtc-UbLNb2_CSZ1C084mtNyWY",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/feedback-pratico/6",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "feedback-pratico",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Localidade",
+      "item": [
+        {
+          "name": "Buscar Localidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIxMSIsImV4cCI6MTc5Mzg2NDg5NywiaWF0IjoxNzkzODQzMjk3LCJwZXJmaWwiOiJST0xFX1BST0ZFU1NPUiJ9.373cBJUNiOLuEFElB7qMa6DnIo2xVtz6YEsuB9nNfCI",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/localidade/56812666",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "localidade",
+                "56812666"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Info",
+      "item": [
+        {
+          "name": "Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/info",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "info"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Favorito",
+      "item": [
+        {
+          "name": "Listar Favoritos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJkZXNwbHVnYWkiLCJzdWIiOiIzIiwiZXhwIjoxNzk1MTU0MjI1LCJpYXQiOjE3OTUxMzI2MjUsInBlcmZpbCI6IlJPTEVfQURNSU4ifQ.FVHL_F98OVY6Iuh1NM_Boe8pIBk_FR8pKqkifmPFu7M",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://desplug-backend.onrender.com/favorito",
+              "host": [
+                "https://desplug-backend.onrender.com"
+              ],
+              "path": [
+                "favorito"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
